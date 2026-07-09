@@ -1,0 +1,33 @@
+[project]
+name = "test-mcp-server"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14.6"
+dependencies = [
+    "mcp[cli]>=1.28.1",
+]
+
+[project.scripts]
+test-mcp-server = "test_mcp_server:main"
+
+[build-system]
+requires = ["uv_build>=0.11.27,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pre-commit>=4.6.0",
+    "ruff>=0.15.20",
+    "ty>=0.0.57",
+]
+
+[tool.ruff]
+target-version = "py313"  # py314 설치돼 있어도 py313으로 고정 (ruff 0.15.x py314 버그 회피)
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ty.environment]
+python-version = "3.13"
